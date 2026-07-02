@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0e14" />
+    <title>工作日志</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="bg-layer" aria-hidden="true">
+      <img id="bgImage" alt="" />
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="日志导航">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M10 12.5A6.5 6.5 0 0 1 16.5 6h15A6.5 6.5 0 0 1 38 12.5v23A6.5 6.5 0 0 1 31.5 42h-15A6.5 6.5 0 0 1 10 35.5v-23Z" />
+              <path d="M17 16h14M17 24h14M17 32h8" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Work Log</p>
+            <h1>工作日志</h1>
+          </div>
+        </div>
+
+        <div class="daily-quote" id="dailyQuote">
+          <p>每一天都是新的开始</p>
+        </div>
+
+        <div class="today-tile">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="weekdayLabel">星期四</span>
+            <span class="streak-badge" id="streakBadge" style="display:none;">🔥 连续 0 天</span>
+          </div>
+          <strong id="todayLabel">2026-07-02</strong>
+        </div>
+
+        <nav class="nav-tabs" aria-label="视图切换">
+          <button class="tab-button active" data-view="write" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>
+            <span>记录</span>
+          </button>
+          <button class="tab-button" data-view="review" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg>
+            <span>复盘</span>
+          </button>
+          <button class="tab-button" data-view="archive" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+            <span>归档</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="exportJsonBtn" class="icon-button" type="button" title="导出 JSON" aria-label="导出 JSON">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          </button>
+          <button id="exportCsvBtn" class="icon-button" type="button" title="导出 CSV" aria-label="导出 CSV">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+          </button>
+          <label class="icon-button file-control" title="导入 JSON" aria-label="导入 JSON">
+            <input id="importInput" type="file" accept="application/json,.json" />
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+          </label>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="view active" id="writeView" aria-labelledby="writeTitle">
+          <div class="content-grid">
+            <form id="logForm" class="editor" autocomplete="off">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Daily Close</p>
+                  <h2 id="writeTitle">下班前收束</h2>
+                </div>
+                <div class="date-control">
+                  <label for="logDate">日期</label>
+                  <input id="logDate" name="date" type="date" required />
+                </div>
+              </div>
+
+              <div class="quick-row" aria-label="当天状态">
+                <label>
+                  <span>精力</span>
+                  <select id="energyInput" name="energy">
+                    <option value="高">高</option>
+                    <option value="中" selected>中</option>
+                    <option value="低">低</option>
+                  </select>
+                </label>
+                <label>
+                  <span>专注</span>
+                  <input id="focusInput" name="focus" type="range" min="1" max="5" value="4" />
+                </label>
+                <label>
+                  <span>总耗时</span>
+                  <input id="hoursInput" name="hours" type="number" min="0" step="0.5" value="8" />
+                </label>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label>今日工作</label>
+                  <button id="addTaskBtn" class="small-button" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>添加</span>
+                  </button>
+                </div>
+                <div id="taskList" class="task-list"></div>
+              </div>
+
+              <div class="two-columns">
+                <label class="text-field">
+                  <span>关键产出</span>
+                  <textarea id="outcomesInput" name="outcomes" rows="5" placeholder="交付、推动、确认、上线、沉淀..."></textarea>
+                </label>
+                <label class="text-field">
+                  <span>阻塞与风险</span>
+                  <textarea id="blockersInput" name="blockers" rows="5" placeholder="卡点、依赖、延迟、需要谁支持..."></textarea>
+                </label>
+              </div>
+
+              <div class="two-columns">
+                <label class="text-field">
+                  <span>复盘笔记</span>
+                  <textarea id="reflectionInput" name="reflection" rows="5" placeholder="今天学到什么，哪些做法可以复用..."></textarea>
+                </label>
+                <label class="text-field">
+                  <span>明日优先级</span>
+                  <textarea id="tomorrowInput" name="tomorrow" rows="5" placeholder="明天先做什么，哪些事情需要提前准备..."></textarea>
+                </label>
+              </div>
+
+              <div class="tag-panel" aria-label="标签">
+                <label class="check-pill"><input type="checkbox" name="tags" value="深度工作" />深度工作</label>
+                <label class="check-pill"><input type="checkbox" name="tags" value="会议" />会议</label>
+                <label class="check-pill"><input type="checkbox" name="tags" value="协作" />协作</label>
+                <label class="check-pill"><input type="checkbox" name="tags" value="学习" />学习</label>
+                <label class="check-pill"><input type="checkbox" name="tags" value="交付" />交付</label>
+              </div>
+
+              <div class="form-actions">
+                <button id="deleteBtn" class="ghost-button danger" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                  <span>删除</span>
+                </button>
+                <button class="primary-button" type="submit" id="saveBtn">
+                  <svg class="btn-icon-save" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+                  <svg class="btn-icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>保存日志</span>
+                </button>
+              </div>
+            </form>
+
+            <aside class="day-preview" aria-label="当日预览">
+              <div class="preview-visual">
+                <svg viewBox="0 0 320 180" role="img" aria-label="工作日志插画">
+                  <rect x="40" y="20" width="240" height="140" rx="16" fill="rgba(88,166,255,0.08)" stroke="rgba(88,166,255,0.15)" stroke-width="1" />
+                  <rect x="60" y="42" width="120" height="72" rx="10" fill="rgba(255,255,255,0.06)" />
+                  <rect x="198" y="42" width="52" height="72" rx="10" fill="rgba(163,113,247,0.12)" />
+                  <path d="M76 60h72M76 76h88M76 92h56" stroke="rgba(255,255,255,0.2)" stroke-width="5" stroke-linecap="round" />
+                  <path d="M214 60h20M214 78h14M214 96h24" stroke="rgba(163,113,247,0.4)" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="90" cy="142" r="8" fill="rgba(88,166,255,0.5)" />
+                  <circle cx="120" cy="142" r="8" fill="rgba(248,81,73,0.5)" />
+                  <circle cx="150" cy="142" r="8" fill="rgba(210,153,34,0.5)" />
+                  <path d="M208 136c10-12 24-14 36-2" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="stat-grid">
+                <div class="stat-card"><span>本周日志</span><strong id="weekCount">0</strong></div>
+                <div class="stat-card"><span>连续记录</span><strong id="streakCount">0</strong></div>
+                <div class="stat-card"><span>累计小时</span><strong id="totalHours">0</strong></div>
+                <div class="stat-card"><span>完成事项</span><strong id="doneCount">0</strong></div>
+              </div>
+              <div class="recent-box">
+                <div class="section-head compact">
+                  <h3>最近记录</h3>
+                  <button id="newTodayBtn" class="small-button" type="button">今天</button>
+                </div>
+                <div id="recentList" class="recent-list"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="reviewView" aria-labelledby="reviewTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Review</p>
+              <h2 id="reviewTitle">复盘视图</h2>
+            </div>
+            <select id="rangeSelect" aria-label="统计范围">
+              <option value="7">近 7 天</option>
+              <option value="30" selected>近 30 天</option>
+              <option value="90">近 90 天</option>
+              <option value="365">近 1 年</option>
+            </select>
+          </div>
+          <div class="review-grid">
+            <div>
+              <div class="chart-panel">
+                <h3>工作节奏</h3>
+                <div id="barChart" class="bar-chart" aria-label="按天统计耗时"></div>
+              </div>
+              <div class="heatmap-panel" style="margin-top:14px;">
+                <h3>月度热力图</h3>
+                <div class="heatmap-labels"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+                <div id="heatmapGrid" class="heatmap-grid"></div>
+              </div>
+            </div>
+            <div>
+              <div class="chart-panel">
+                <h3>标签分布</h3>
+                <div id="tagChart" class="tag-chart"></div>
+              </div>
+            </div>
+          </div>
+          <div class="insight-strip" id="insightStrip"></div>
+        </section>
+
+        <section class="view" id="archiveView" aria-labelledby="archiveTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Archive</p>
+              <h2 id="archiveTitle">日志归档</h2>
+            </div>
+            <div class="search-row">
+              <input id="searchInput" type="search" placeholder="搜索工作、风险、复盘..." />
+              <select id="tagFilter" aria-label="标签筛选">
+                <option value="">全部标签</option>
+              </select>
+            </div>
+          </div>
+          <div id="archiveList" class="archive-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="taskTemplate">
+      <div class="task-item">
+        <select class="task-status" aria-label="状态">
+          <option value="done">完成</option>
+          <option value="progress">推进</option>
+          <option value="blocked">阻塞</option>
+        </select>
+        <input class="task-title" type="text" placeholder="工作事项" />
+        <select class="task-category" aria-label="分类">
+          <option value="项目">项目</option>
+          <option value="沟通">沟通</option>
+          <option value="运营">运营</option>
+          <option value="研发">研发</option>
+          <option value="学习">学习</option>
+          <option value="其他">其他</option>
+        </select>
+        <input class="task-time" type="number" min="0" step="0.25" placeholder="h" aria-label="耗时" />
+        <button class="icon-button remove-task" type="button" title="移除" aria-label="移除">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </template>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

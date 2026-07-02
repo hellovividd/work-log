@@ -1,0 +1,10 @@
+{
+  "name": "工作日志 · WoXia",
+  "short_name": "工作日志",
+  "description": "每天下班前收束，让每一份投入都有迹可循",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "theme_color": "#0f1923",
+  "background_color": "#f5f2ec",
+  "icons": []
+}
